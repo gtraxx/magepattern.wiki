@@ -44,7 +44,3 @@ $nom = "Hélène & Garçon";
 echo EscapeTool::decode_utf8($nom);
 // Résultat : Helene & Garcon
 ```
-Note Technique
-Performance : La méthode decode_utf8 utilise désormais des constantes de classe (const) pour stocker les tableaux de conversion. Cela réduit considérablement l'empreinte mémoire lors de traitements massifs (boucles).
-
-Compatibilité : Cette classe n'a aucune dépendance externe. Elle est le dernier recours si l'extension PHP intl n'est pas installée sur le serveur.
