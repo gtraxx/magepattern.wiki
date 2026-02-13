@@ -35,6 +35,7 @@ Logger::getInstance()->log("L'utilisateur a mis à jour son profil.");
 // Log un avertissement dans un dossier spécifique
 Logger::getInstance()->log("Tentative de connexion échouée", "security", "auth_events");
 ```
+
 2. Capture d'Exception
 Vous pouvez passer directement un objet Exception ou Error. Le Logger extraira automatiquement le message.
 
@@ -45,6 +46,7 @@ try {
     Logger::getInstance()->log($e, "critical", "database_errors", Logger::LOG_YEAR, Logger::LOG_LEVEL_ERROR);
 }
 ```
+
 ## Fonctionnalités Avancées
 Archivage Intelligent
 Grâce aux constantes LOG_MONTH et LOG_YEAR, les fichiers sont automatiquement classés dans des sous-dossiers par année :
