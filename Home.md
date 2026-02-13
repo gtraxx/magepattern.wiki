@@ -1,4 +1,4 @@
-# Documentation for Magepattern
+# Documentation for Magepattern à partir de la v3
 Bienvenue dans la documentation Magepattern v3
 Le toolkit PHP moderne pour les développeurs exigeants.
 Magepattern est un framework modulaire conçu pour la performance, la sécurité et la simplicité. Cette documentation détaille chaque composant du dossier src/Component.
