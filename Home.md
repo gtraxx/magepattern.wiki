@@ -3,7 +3,7 @@ Bienvenue dans la documentation Magepattern v2
 Le toolkit PHP moderne pour les développeurs exigeants.
 Magepattern est un framework modulaire conçu pour la performance, la sécurité et la simplicité. Cette documentation détaille chaque composant du dossier src/Component.
 
-### HTTP Component**
+### HTTP Component
 * [Request](Request) – *Gestion des superglobales.*
 * [Session](Session) – *Gestion sécurisée des jetons et fingerprints.*
 * [CURL](CURL) – *Client HTTP, Upload/Download, JSON.*
@@ -11,16 +11,16 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [Header](Header) – *Codes HTTP, Cache, Content-Type.*
 * [JSON](JSON) - *Encodage/Décodage robuste avec gestion d'exceptions.*
 
-### Tool Component**
+### Tool Component
 * [StringTool](StringTool) - Manipulation de chaînes, validation UTF-8 et slugs SEO.
 * [HTMLTool](HTMLTool) - Protection XSS, échappement JS et gestion des entités HTML.
 * [RSATool](RSATool) - Génération de tokens, UUIDs et identifiants uniques sécurisés.
 * [DateTool](DateTool) - Manipulation de dates, formats SQL et gestion des fuseaux horaires.
 
-### Flux & XML **
+### Flux & XML
 * [Sitemap](Sitemap) - Génération de https://www.google.com/search?q=Sitemaps XML (Index, Pages et Images).
 
-### Debug & Système **
+### Debug & Système
 * [Logger](Logger) - Journalisation multi-niveaux, archivage et profiling de performance.
 
 ## Philosophie du Framework
@@ -33,15 +33,13 @@ Modularité : Chaque composant est indépendant. Vous pouvez utiliser le Logger 
 Performance : Utilisation de Singleton pour les ressources lourdes et de méthodes statiques pour les utilitaires légers.
 
 ## Conventions de nommage
+
 Namespaces : Toujours calqués sur la structure des dossiers (Magepattern\Component\...).
-
 Classes : PascalCase (ex: StringTool).
-
 Méthodes : camelCase (ex: isAlphaNumeric).
-
 Constantes : UPPER_SNAKE_CASE (ex: SQL_DATETIME).
 
-Initialisation (Sans Composer)
+### Initialisation (Sans Composer)
 Puisque Magepattern v2 utilise son propre système de chargement, l'intégration dans un projet se fait en une seule ligne.
 
 ```php
