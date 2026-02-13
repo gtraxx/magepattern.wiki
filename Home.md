@@ -19,6 +19,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de https://www.google.com/search?q=Sitemaps XML (Index, Pages et Images).
+* [XMLReader](XMLReader) – Lecture et conversion de flux XML complexes vers PHP Array.
 
 ### Debug & Système
 * [Logger](Logger) - Journalisation multi-niveaux, archivage et profiling de performance.
