@@ -51,11 +51,3 @@ Permet d'extraire une liste de valeurs à partir d'un tableau associatif complex
 $names = ArrayTool::array_column($users, 'name');
 // Résultat : ['Sophie', 'Aurelien', 'Julien']
 ```
-
-## Points techniques
-Récursivité : La méthode iteratorToArray() traite les sous-objets itérables en profondeur, garantissant une structure finale composée uniquement de tableaux natifs PHP.
-
-Opérateur Spaceship : Le tri utilise l'opérateur <=> natif de PHP 7+, offrant une comparaison robuste et rapide.
-
-Flexibilité : toIterator gère intelligemment les objets implémentant IteratorAggregate ou Traversable, évitant les erreurs de type lors de manipulations dynamiques.
-
