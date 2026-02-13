@@ -40,13 +40,13 @@ if ($session->validateToken($_POST['token'])) {
 ```
 
 ## Référence des Méthodes
-get(string $key, mixed $default = null): mixed
+`get(string $key, mixed $default = null): mixed`
 Récupère une donnée en session. Retourne $default si la clé n'existe pas.
 
-set(string $key, mixed $value): void
+`set(string $key, mixed $value): void`
 Définit une donnée en session (démarre la session automatiquement si nécessaire).
 
-regenerate(bool $deleteOldSession = true): string
+`regenerate(bool $deleteOldSession = true): string`
 Régénère l'identifiant de session. Note : Il est crucial d'appeler cette méthode dès qu'un utilisateur change de statut (ex: passage de visiteur à membre connecté).
 
 ## Exemple Complet : Flux de Connexion
