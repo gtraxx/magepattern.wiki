@@ -10,6 +10,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [IPMatcher](IPMatcher) – *Filtrage, Blacklist, CIDR.*
 * [Header](Header) – *Codes HTTP, Cache, Content-Type.*
 * [JSON](JSON) - *Encodage/Décodage robuste avec gestion d'exceptions.*
+* [Url](Url) – *Gestion des URLs courantes, résolution de chemins et génération de Slugs SEO.*
 
 ### Tool Component
 * [StringTool](StringTool) - Manipulation de chaînes, validation UTF-8 et slugs SEO.
