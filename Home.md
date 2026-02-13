@@ -17,6 +17,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [HTMLTool](HTMLTool) - Protection XSS, échappement JS et gestion des entités HTML.
 * [RSATool](RSATool) - Génération de tokens, UUIDs et identifiants uniques sécurisés.
 * [DateTool](DateTool) - Manipulation de dates, formats SQL et gestion des fuseaux horaires.
+* [ArrayTool](ArrayTool) – Gestion avancée des itérateurs, tri de collections et conversion récursive de données.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de https://www.google.com/search?q=Sitemaps XML (Index, Pages et Images).
