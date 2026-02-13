@@ -1,9 +1,6 @@
-# 📖 Wiki : Component\Tool\DateTool
+La classe `DateTool` est l'utilitaire de référence pour la gestion du temps dans Magepattern. Elle unifie les formats de date à travers l'application, assurant une conversion fluide entre les saisies utilisateur (format européen), le stockage (SQL) et les standards web (W3C/RFC). Elle repose sur `DateTimeImmutable` pour garantir la stabilité des objets.
 
-## 📝 Présentation
-> La classe `DateTool` est l'utilitaire de référence pour la gestion du temps dans Magepattern. Elle unifie les formats de date à travers l'application, assurant une conversion fluide entre les saisies utilisateur (format européen), le stockage (SQL) et les standards web (W3C/RFC). Elle repose sur `DateTimeImmutable` pour garantir la stabilité des objets.
-> 
-> **Namespace** : `Magepattern\Component\Tool\DateTool`
+**Namespace** : `Magepattern\Component\Tool\DateTool`
 
 ---
 
