@@ -21,7 +21,7 @@ lastInsertId() | - | string\|false | Récupère l'ID généré par la dernière 
 Le typage des paramètres (String, Int, Bool) est géré automatiquement en interne.
 
 
-``php
+```php
 use Magepattern\Component\Database\Layer;
 
 $db = Layer::getInstance();
