@@ -48,6 +48,31 @@ if ($index->init('public/sitemap_index.xml', true)) {
     $index->save();
 }
 ```
+## Exemple avec les fichiers séparés : 
+```php
+$sitemap = new \Magepattern\Component\XML\Sitemap();
+
+// --- GÉNÉRATION DU SITEMAP IMAGES ---
+$sitemap->init('public/sitemap_images.xml');
+$sitemap->addUrl('https://site.com/galerie', 'now', 'daily', 0.5, [
+    ['loc' => 'https://site.com/img/photo1.jpg', 'caption' => 'Vacances'],
+    ['loc' => 'https://site.com/img/photo2.jpg', 'caption' => 'Plage']
+]);
+$sitemap->save();
+
+// --- GÉNÉRATION DU SITEMAP PAGES ---
+$sitemap->init('public/sitemap_pages.xml');
+$sitemap->addUrl('https://site.com/contact', 'monthly', 'monthly', 0.3);
+$sitemap->addUrl('https://site.com/a-propos', 'yearly', 'yearly', 0.1);
+$sitemap->save();
+
+// --- GÉNÉRATION DE L'INDEX (LE MAÎTRE) ---
+$sitemap->init('public/sitemap_index.xml', true);
+$sitemap->addSitemap('https://site.com/sitemap_pages.xml', 'now');
+$sitemap->addSitemap('https://site.com/sitemap_images.xml', 'now');
+$sitemap->save();
+```
+
 ## Sécurité & Performance
 Mémoire : En héritant de XMLWriter, le fichier est écrit au fur et à mesure sur le disque. Vous pouvez générer des fichiers de plusieurs Mo sans dépasser le memory_limit de PHP.
 
