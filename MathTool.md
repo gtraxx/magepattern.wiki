@@ -9,7 +9,7 @@ isFloat() | string $str | float\|false | Valide un flottant et le retourne typé
 isNumeric() | string $str | mixed\|false | Valide n'importe quel nombre.
 getPercentage() | $num, $total | float | Calcule un pourcentage avec précision.
 
-## ## Usage courant
+## Usage courant
 1. Validation de données de formulaire
 Les données reçues via $_POST ou $_GET sont toujours des chaînes. MathTool permet de les transformer en données calculables immédiatement.
 
