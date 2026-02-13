@@ -45,7 +45,7 @@ Méthodes : camelCase (ex: isAlphaNumeric).
 Constantes : UPPER_SNAKE_CASE (ex: SQL_DATETIME).
 
 ### Initialisation (Sans Composer)
-Puisque Magepattern v2 utilise son propre système de chargement, l'intégration dans un projet se fait en une seule ligne.
+Puisque Magepattern v3 utilise son propre système de chargement, l'intégration dans un projet se fait en une seule ligne.
 
 ```php
 // Inclure le point d'entrée du framework
