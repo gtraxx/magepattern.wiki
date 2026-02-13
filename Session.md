@@ -1,41 +1,49 @@
-Le composant Session de Magepattern v2 fournit une interface sécurisée et flexible pour la gestion des sessions PHP 8.2+. Il intègre nativement des protections contre le Session Hijacking, la Session Fixation et les attaques CSRF.
+La classe Session gère le cycle de vie des sessions utilisateur. Elle sécurise les données via le Fingerprinting (IP + User Agent) et fournit un système robuste de protection contre les failles CSRF.
 
-## Fonctionnalités Clés
-* Sécurité par défaut : Cookies HttpOnly, SameSite=Lax, et Secure.
-* Anti-Fixation : Régénération automatique de l'ID lors des phases critiques.
-* Fingerprinting : Validation croisée de l'IP et de l'User-Agent pour empêcher le vol de session.
-* Zéro "Hardcoding" : Toutes les clés de session sont configurables par injection.
-* Protection CSRF : Générateur et validateur de tokens sécurisés intégrés.
-## Initialisation
-Contrairement aux versions précédentes, la classe s'instancie avec une configuration dynamique.
+Namespace : Magepattern\Component\HTTP\Session
+
+## Liste des méthodes
+
+Méthode | Paramètres | Retour | Description
+-- | -- | -- | --
+__construct() | bool $ssl, string $name, array $config | void | Initialise la session avec des clés personnalisées.
+start() | int $lifetime | bool | Démarre la session avec les paramètres de sécurité (HttpOnly, SameSite).
+regenerate() | bool $deleteOld | string | Génère un nouvel ID de session (prévention de fixation).
+getToken() | bool $force | string | Génère ou récupère le jeton CSRF de la session.
+validateToken() | ?string $token | bool | Vérifie si le jeton fourni correspond à celui en session.
+set() | string $key, mixed $val | void | Enregistre une donnée en session.
+get() | string $key, mixed $def | mixed | Récupère une donnée ou une valeur par défaut.
+destroy() | - | void | Supprime les données et détruit le cookie de session.
+
+## Configuration & Initialisation
+L'instanciation permet de définir les noms des clés utilisées dans le tableau $_SESSION, ce qui est idéal pour éviter les conflits ou s'adapter à une structure de base de données.
+
 ```php
 use Magepattern\Component\HTTP\Session;
 
-$config = [
-    'ip_key'   => 'mp_user_ip',    // Nom de la clé stockée en session
-    'csrf_key' => 'mp_form_token'  // Nom de la clé pour le CSRF
-];
+$session = new Session(true, 'MY_APP_SID', [
+    'ip_key'   => 'user_ip_addr',
+    'csrf_key' => 'form_security_hash'
+]);
 
-// Instanciation : (SSL_Enabled, Cookie_Name, Config_Array)
-$session = new Session(true, 'MP_SID', $config);
-
-// Démarrage avec une durée de vie de 1 heure (3600s)
-$session->start(3600);
+$session->start();
 ```
-## Sécurité & Fingerprinting
-La classe génère une empreinte numérique (Fingerprint) dès l'ouverture. Si un pirate tente d'utiliser le cookie de session depuis une autre IP ou un autre navigateur, la session est immédiatement détruite.
-## Protection CSRF
-Le système de jetons (tokens) permet de valider que les formulaires proviennent bien de votre site.
-1. Générer un jeton (Vue)
+## Sécurité (Anti-Hijacking)
+À chaque démarrage, la classe vérifie l'empreinte numérique du visiteur. Si l'adresse IP ou le navigateur change brusquement alors que la session est active, la session est invalidée pour empêcher le vol de session.
 
+Exemple concret : Formulaire sécurisé
+1. Affichage (Génération du Token)
 ```php
 <input type="hidden" name="token" value="<?= $session->getToken(); ?>">
 ```
 2. Valider un jeton (Contrôleur)
 
 ```php
-if ($session->validateToken($_POST['token'])) {
-    // Requête légitime
+if ($session->validateToken($_POST['_token'] ?? null)) {
+    // Le formulaire est valide
+} else {
+    // Tentative de faille CSRF détectée
+    Logger::getInstance()->log("CSRF Failure", "security", "warning");
 }
 ```
 
