@@ -31,6 +31,7 @@ $users = $db->fetchAll($sql, [
     'level'  => 2
 ]);
 ```
+
 2. Insertion de données (Écriture)
 
 ```php
