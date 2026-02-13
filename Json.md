@@ -17,7 +17,7 @@ toFile() | string $path, mixed $val | bool | Encode et écrit des données dans 
 1. Encodage et Décodage sécurisés
 Contrairement aux fonctions natives qui peuvent retourner false sans explications, cette classe logue précisément pourquoi le JSON est invalide.
 
-```json
+```php
 use Magepattern\Component\HTTP\JSON;
 
 $jsonHandler = new JSON();
@@ -32,7 +32,7 @@ $array = $jsonHandler->decode($jsonString);
 2. Manipulation de fichiers de configuration
 Idéal pour charger des fichiers de paramètres ou sauvegarder des états.
 
-```json
+```php
 $json = new JSON();
 
 // Charger une config
@@ -52,7 +52,7 @@ Intégrité des fichiers : toFile utilise LOCK_EX pour éviter les corruptions d
 
 ## Exemple concret : Validation d'un Webhook
 
-```json
+```php
 $json = new JSON();
 $payload = file_get_contents('php://input');
 
