@@ -23,6 +23,10 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 ### Debug & Système
 * [Logger](Logger) - Journalisation multi-niveaux, archivage et profiling de performance.
 
+### Database (Persistance)
+L'interface de gestion des données multi-pilotes.
+* [Layer](Layer) : Façade PDO avec transactions, typage automatique et support MySQL/SQLite/PostgreSQL.
+
 ## Philosophie du Framework
 Le framework repose sur trois piliers fondamentaux :
 
