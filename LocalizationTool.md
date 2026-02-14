@@ -77,3 +77,34 @@ getCountry() | $code, $loc | Retourne le nom d'un pays (insensible à la casse d
 getFlag() | string $code | Retourne l'émoji drapeau.
 getCurrencySymbol() | $code, $loc | Retourne le symbole monétaire (ex: $, £, €).
 
+Note : Filtrage des données (Injection Smarty)
+Si votre fichier .conf contient des variables globales mélangées aux codes de pays (ex: site_name, email_admin), il est conseillé de filtrer le tableau avant l'injection pour ne pas polluer vos listes de sélection.
+
+Exemple de filtrage par longueur de clé (Codes ISO)
+Ce script permet d'extraire uniquement les clés de 2 lettres (norme ISO pour les pays) avant de les envoyer au LocalizationTool.
+
+```php
+// 1. Récupération de toutes les variables du .conf
+$allVars = $smarty->getConfigVars();
+
+// 2. Filtrage : on ne garde que les clés de 2 caractères (ex: be, fr, us)
+$onlyCountries = array_filter($allVars, function($key) {
+    return (strlen($key) === 2);
+}, ARRAY_FILTER_USE_KEY);
+
+// 3. Injection propre dans Magepattern
+LocalizationTool::setCountries($onlyCountries, 'fr');
+```
+
+```php
+$config = parse_ini_file('ma_config.conf', true);
+LocalizationTool::setCountries($config['pays'], 'fr');
+```
+```ini
+[pays]
+be = Belgique
+fr = France
+
+[config]
+site_name = Magepattern
+```
