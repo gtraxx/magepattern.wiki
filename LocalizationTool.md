@@ -30,8 +30,10 @@ LocalizationTool::setCountries($configVars, 'fr');
 echo LocalizationTool::getCountry('be', 'fr'); // Affiche "Belgique"
 ```
 
-Avec un fichier JSON
+2. Avec un fichier JSON
 Idéal pour stocker des listes de langues ou de pays volumineuses sans encombrer vos scripts.
+
+Fichier languages-fr.json :
 
 Fichier languages-fr.json : 
 
