@@ -1,4 +1,4 @@
-La classe LocalizationTool est le moteur de localisation de Magepattern 3. Elle est conçue pour être agnostique vis-à-vis de la source de données : elle peut être alimentée par des fichiers de configuration Smarty (.conf), des fichiers JSON, des bases de données ou l'extension système intl.
+La classe LocalizationTool est le moteur de localisation de Magepattern. Elle est conçue pour être agnostique vis-à-vis de la source de données : elle peut être alimentée par des fichiers de configuration Smarty (.conf), des fichiers JSON, des bases de données ou l'extension système intl.
 
 ## Logique de Priorité
 L'outil cherche les traductions dans l'ordre suivant : 
