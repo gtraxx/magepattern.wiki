@@ -20,6 +20,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [ArrayTool](ArrayTool) – Gestion avancée des itérateurs, tri de collections et conversion récursive de données.
 * [FileTool](FileTool) – Gestion complète du système de fichiers : CRUD, récursivité, droits, cache et compression.
 * [FormTool](FormTool) – Interface unifiée de nettoyage, filtrage et sanitization des données de formulaires.
+* [LocalizationTool](LocalizationTool) – Service hybride de gestion multilingue des pays, langues et devises, avec support d'injection (Smarty/JSON) et fallback de sécurité.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de https://www.google.com/search?q=Sitemaps XML (Index, Pages et Images).
