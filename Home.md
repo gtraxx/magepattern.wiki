@@ -23,7 +23,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [LocalizationTool](LocalizationTool) – Service hybride de gestion multilingue des pays, langues et devises, avec support d'injection (Smarty/JSON) et fallback de sécurité.
 
 ### Flux & XML
-* [Sitemap](Sitemap) - Génération de https://www.google.com/search?q=Sitemaps XML (Index, Pages et Images).
+* [Sitemap](Sitemap) - Génération de Sitemaps XML (Index, Pages et Images).
 * [XMLReader](XMLReader) – Lecture et conversion de flux XML complexes vers PHP Array.
 
 ### Debug & Système
