@@ -26,7 +26,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 
 * [MobileTool](MobileTool) – Wrapper optimisé autour de Mobile_Detect v4 pour la détection des terminaux (Mobile/Tablette) avec intégration native dans Smarty.
 
-* [PdfTool](PdfTool) – Moteur de génération PDF basé sur dompdf v3, permettant de convertir n'importe quel flux HTML (brut ou Smarty) en document PDF.[SmartyTool](SmartyTool) – Multiton de gestion Smarty v5 permettant l'isolation des environnements (Frontend/Admin) et le chargement de plugins personnalisés.
+* [PdfTool](PdfTool) – Moteur de génération PDF basé sur dompdf, permettant de convertir n'importe quel flux HTML (brut ou Smarty) en document PDF.[SmartyTool](SmartyTool) – Multiton de gestion Smarty v5 permettant l'isolation des environnements (Frontend/Admin) et le chargement de plugins personnalisés.
 
 * [MobileTool](MobileTool) – Wrapper optimisé autour de Mobile_Detect v4 pour la détection des terminaux (Mobile/Tablette) avec intégration native dans Smarty.
 
