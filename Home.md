@@ -23,14 +23,12 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [LocalizationTool](LocalizationTool) – Service hybride de gestion multilingue des pays, langues et devises, avec support d'injection (Smarty/JSON) et fallback de sécurité.
 * [MailTool](MailTool) – Interface d'envoi d'emails (SMTP/DSN) basée sur Symfony Mailer, supportant les messages MIME complexes et les pièces jointes.
 * [SmartyTool](SmartyTool) – Multiton de gestion Smarty v5 permettant l'isolation des environnements (Frontend/Admin) et le chargement de plugins personnalisés.
-
 * [MobileTool](MobileTool) – Wrapper optimisé autour de Mobile_Detect v4 pour la détection des terminaux (Mobile/Tablette) avec intégration native dans Smarty.
-
 * [PdfTool](PdfTool) – Moteur de génération PDF basé sur dompdf, permettant de convertir n'importe quel flux HTML (brut ou Smarty) en document PDF.[SmartyTool](SmartyTool) – Multiton de gestion Smarty v5 permettant l'isolation des environnements (Frontend/Admin) et le chargement de plugins personnalisés.
-
 * [MobileTool](MobileTool) – Wrapper optimisé autour de Mobile_Detect v4 pour la détection des terminaux (Mobile/Tablette) avec intégration native dans Smarty.
-
 * [PdfTool](PdfTool) – Moteur de génération PDF basé sur dompdf v3, permettant de convertir n'importe quel flux HTML (brut ou Smarty) en document PDF.
+* [DateIntervalTool](DateIntervalTool) – Factory et convertisseur ISO 8601 pour la gestion sécurisée des durées.
+* [TimerTool](TimerTool) – Profiler de performance (Temps & Mémoire) avec accès global Multiton et alertes de lenteur.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de Sitemaps XML (Index, Pages et Images).
