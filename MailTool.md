@@ -89,3 +89,73 @@ Logging : Toute erreur d'envoi (serveur injoignable, timeout) est capturée et e
 
 MAMP / Local : Pour Mailhog, utilisez toujours smtp://localhost:1025.
 
+## Intégration Smarty (Templates)
+Le MailTool communique nativement avec le SmartyTool pour générer des emails dynamiques. Cette liaison permet d'utiliser toute la puissance des templates (variables, boucles, plugins personnalisés) pour le corps de vos messages.
+
+1. Méthode Automatisée (sendTemplate)
+C'est la méthode recommandée pour la majorité des cas. Elle automatise le rendu du template et l'envoi en une seule ligne. Elle supporte désormais l'envoi de pièces jointes via un paramètre optionnel.
+
+Exemple : Envoi d'une facture
+
+```php
+$mailer = new MailTool('smtp://localhost:1025');
+
+$mailer->sendTemplate(
+    'frontend',                  // Contexte Smarty
+    'emails/order_success.tpl',  // Fichier template
+    ['order_ref' => '2026-001'], // Données Smarty
+    "Votre confirmation",        // Sujet
+    "shop@site.be",              // Expéditeur
+    ["client@test.be" => "A."],  // Destinataire(s)
+    ['/path/to/invoice.pdf']     // [Optionnel] Pièces jointes
+);
+
+```
+
+2. Méthode Manuelle (Contrôle total)
+À utiliser si vous avez besoin de manipuler l'objet Email de Symfony (en-têtes spécifiques, logique conditionnelle complexe avant envoi) ou si vous utilisez MJML pour compiler votre rendu en amont.
+
+```php
+// 1. Récupération du rendu HTML
+$smarty = SmartyTool::getInstance('frontend');
+$htmlBody = $smarty->assign(['key' => 'value'])->fetch('emails/custom.tpl');
+
+// 2. Préparation du mailer
+$mailer = new MailTool('smtp://localhost:1025');
+
+// 3. Création manuelle du message
+$email = $mailer->createMessage(
+    "Sujet spécifique",
+    "info@site.be",
+    "info@site.be",
+    ["dest@test.be" => "Nom"],
+    $htmlBody
+);
+
+// 4. Actions supplémentaires avant envoi
+$email->getHeaders()->addTextHeader('X-Custom-Header', 'Magepattern3');
+
+// 5. Envoi
+$mailer->send($email);
+```
+
+## Signature de la méthode sendTemplate
+
+Argument | Type | Description
+-- | -- | --
+$context | string | Nom du contexte enregistré dans SmartyTool (ex: 'admin').
+$template | string | Chemin relatif du fichier .tpl depuis le template_dir.
+$data | array | Tableau associatif des variables à assigner au template.
+$subject | string | Objet de l'email.
+$from | string | Adresse email de l'expéditeur.
+$to | array | Tableau des destinataires : ['email' => 'Nom'].
+$files | array | [Optionnel] Liste de chemins vers des fichiers locaux.
+
+
+## Notes de fonctionnement
+Version Texte brute : sendTemplate appelle createMessage en interne, ce qui garantit que vos templates HTML sont automatiquement convertis en version texte simplifié (via FormTool::tagClean) pour améliorer l'envoi.
+
+Gestion des erreurs : Si le rendu Smarty échoue (template introuvable) ou si une pièce jointe est inaccessible, l'erreur sera capturée, loguée via Logger, et la méthode retournera false.
+
+
+
