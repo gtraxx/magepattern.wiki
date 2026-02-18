@@ -19,13 +19,12 @@ TimerTool::getInstance('app')->lap('Fin_Query_SQL');
 $report = TimerTool::getInstance('app')->stop(1.5); // Alerte si > 1.5s
 ```
 
-Fonctionnalités Avancées
+## Fonctionnalités Avancées
 1. Monitoring Mémoire
 À chaque appel de lap(), l'outil enregistre :
 
-memory : Utilisation actuelle de la RAM.
-
-peak : Le pic de consommation atteint depuis le début du script.
+* memory : Utilisation actuelle de la RAM.
+* peak : Le pic de consommation atteint depuis le début du script.
 
 2. Gestion de la Pause
 Utile pour exclure le temps d'attente d'une API externe ou d'une interaction utilisateur du calcul de performance de votre code local.
