@@ -33,9 +33,9 @@ Comme dompdf s'exécute côté serveur, il ne peut pas deviner l'emplacement de 
 
 Images : Utilisez des chemins absolus sur le disque.
 
-HTML Pur : <img src="/var/www/html/public/img/logo.png">
+HTML Pur : `<img src="/var/www/html/public/img/logo.png">`
 
-Magepattern : <img src="<?= _DIR_ROOT ?>/public/img/logo.png">
+Magepattern : `<img src="<?= _DIR_ROOT ?>/public/img/logo.png">`
 
 CSS : Privilégiez l'inclusion des styles directement dans une balise <style> à l'intérieur de votre HTML pour éviter les requêtes de fichiers externes.
 
