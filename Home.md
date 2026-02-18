@@ -21,6 +21,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [FileTool](FileTool) – Gestion complète du système de fichiers : CRUD, récursivité, droits, cache et compression.
 * [FormTool](FormTool) – Interface unifiée de nettoyage, filtrage et sanitization des données de formulaires.
 * [LocalizationTool](LocalizationTool) – Service hybride de gestion multilingue des pays, langues et devises, avec support d'injection (Smarty/JSON) et fallback de sécurité.
+* [MailTool](MailTool) – Interface d'envoi d'emails (SMTP/DSN) basée sur Symfony Mailer, supportant les messages MIME complexes et les pièces jointes.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de Sitemaps XML (Index, Pages et Images).
