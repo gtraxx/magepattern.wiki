@@ -57,7 +57,7 @@ Smarty 5 permet d'étendre les fonctionnalités du moteur via des dossiers de pl
 
 
 1. Distinction des répertoires
-Plugins Global : /magepattern/package/smarty-plugins/ (Réservé aux outils natifs du framework).
+Plugins Global : `/magepattern/package/smarty-plugins/` (Réservé aux outils natifs du framework).
 
 Plugins Personnalisés : Dossiers définis dans votre configuration (ex: /app/plugins/frontend/ ou /app/plugins/admin/).
 
@@ -66,7 +66,7 @@ Un modificateur transforme une variable. Il doit être placé dans votre dossier
 
 Fichier : modifier.format_price.php
 
-Emplacement : /votre-projet/app/plugins/frontend/
+**Emplacement** : `/votre-projet/app/plugins/frontend/`
 
 ```php
 <?php
@@ -84,7 +84,7 @@ Une fonction insère un contenu généré. Elle peut être partagée ou spécifi
 
 Fichier : function.current_year.php
 
-Emplacement : /votre-projet/app/plugins/frontend/
+**Emplacement** : `/votre-projet/app/plugins/frontend/`
 
 ```php
 <?php
@@ -97,7 +97,7 @@ function smarty_function_current_year($params, $smarty) {
 }
 ```
 
-### Règles de nommage Smarty 5
+## Règles de nommage Smarty 5
 Le moteur scanne les dossiers déclarés et cherche des fichiers correspondants à ce schéma précis :
 
 Type | Préfixe Fichier | Préfixe Fonction PHP | Appel Template
@@ -106,7 +106,7 @@ Fonction | function.nom.php | smarty_function_nom | {nom}
 Modificateur | modifier.nom.php | smarty_modifier_nom | {$var\|nom}
 Bloc | block.nom.php | smarty_block_nom | {nom}...{/nom}
 
-Rappel de Configuration
+### Rappel de Configuration
 Pour que ces fichiers soient détectés, assurez-vous que le chemin est correctement déclaré dans votre SmartyTool :
 
 ```php
