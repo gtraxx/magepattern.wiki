@@ -16,7 +16,6 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [StringTool](StringTool) - Manipulation de chaînes, validation UTF-8 et slugs SEO.
 * [HTMLTool](HTMLTool) - Protection XSS, échappement JS et gestion des entités HTML.
 * [RSATool](RSATool) - Génération de tokens, UUIDs et identifiants uniques sécurisés.
-* [DateTool](DateTool) - Manipulation de dates, formats SQL et gestion des fuseaux horaires.
 * [ArrayTool](ArrayTool) – Gestion avancée des itérateurs, tri de collections et conversion récursive de données.
 * [FileTool](FileTool) – Gestion complète du système de fichiers : CRUD, récursivité, droits, cache et compression.
 * [FormTool](FormTool) – Interface unifiée de nettoyage, filtrage et sanitization des données de formulaires.
@@ -27,6 +26,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [PdfTool](PdfTool) – Moteur de génération PDF basé sur dompdf, permettant de convertir n'importe quel flux HTML (brut ou Smarty) en document PDF.[SmartyTool](SmartyTool) – Multiton de gestion Smarty v5 permettant l'isolation des environnements (Frontend/Admin) et le chargement de plugins personnalisés.
 * [MobileTool](MobileTool) – Wrapper optimisé autour de Mobile_Detect v4 pour la détection des terminaux (Mobile/Tablette) avec intégration native dans Smarty.
 * [PdfTool](PdfTool) – Moteur de génération PDF basé sur dompdf v3, permettant de convertir n'importe quel flux HTML (brut ou Smarty) en document PDF.
+* [DateTool](DateTool) - Manipulation de dates, formats SQL et gestion des fuseaux horaires.
 * [DateIntervalTool](DateIntervalTool) – Factory et convertisseur ISO 8601 pour la gestion sécurisée des durées.
 * [TimerTool](TimerTool) – Profiler de performance (Temps & Mémoire) avec accès global Multiton et alertes de lenteur.
 
