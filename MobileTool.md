@@ -1,5 +1,7 @@
 MobileTool est un wrapper ultra-léger autour de la bibliothèque Mobile_Detect v4. Son rôle est de fournir une détection rapide et fiable du type de terminal utilisé par le visiteur afin de permettre au framework d'adapter l'affichage (chargement d'un contexte Smarty spécifique) ou d'exécuter une logique métier dédiée.
 
+**Namespace** : `Magepattern\Component\Tool\MobileTool`
+
 ## Initialisation
 Le composant utilise le système de chargement dynamique du Bootstrap pour n'importer la bibliothèque que lorsqu'elle est réellement sollicitée.
 
