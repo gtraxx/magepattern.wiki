@@ -1,6 +1,6 @@
 La classe FileTool offre une interface unifiée pour manipuler le système de fichiers. Elle permet de gérer des opérations complexes comme la suppression récursive, la modification de droits en masse (chmod/chown) ou la compression de données, tout en assurant une journalisation des erreurs via le Logger.
 
-**Namespace** : `Magepattern\Component\Tool\FileTool`
+**Namespace** : `Magepattern\Component\File\FileTool`
 
 ## Liste des méthodes
 
@@ -19,7 +19,7 @@ Usage Avancé
 Contrairement aux fonctions natives, FileTool traite les dossiers et leur contenu automatiquement.
 
 ```php
-use Magepattern\Component\Tool\FileTool;
+use Magepattern\Component\File\FileTool;
 
 // Supprime un dossier et tout ce qu'il contient (fichiers et sous-dossiers)
 FileTool::remove('/path/to/old/logs');
