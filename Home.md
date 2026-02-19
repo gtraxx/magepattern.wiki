@@ -29,6 +29,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [DateTool](DateTool) - Manipulation de dates, formats SQL et gestion des fuseaux horaires.
 * [DateIntervalTool](DateIntervalTool) – Factory et convertisseur ISO 8601 pour la gestion sécurisée des durées.
 * [TimerTool](TimerTool) – Profiler de performance (Temps & Mémoire) avec accès global Multiton et alertes de lenteur.
+* [PaginationTool](PaginationTool) : Découpage des résultats SQL et métadonnées de navigation.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de Sitemaps XML (Index, Pages et Images).
@@ -40,6 +41,9 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 ### Database (Persistance)
 L'interface de gestion des données multi-pilotes.
 * [Layer](Layer) : Façade PDO avec transactions, typage automatique et support MySQL/SQLite/PostgreSQL.
+* [QueryBuilder](QueryBuilder) : Construction fluide et sécurisée des requêtes SQL (SELECT, INSERT, UPDATE, DELETE).
+
+Points clés : Clause IN automatique, orderByField, sécurisation des paramètres.
 
 ## Philosophie du Framework
 Le framework repose sur trois piliers fondamentaux :
