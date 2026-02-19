@@ -43,6 +43,21 @@ public function getProducts(int $page = 1, int $limit = 20): array
 }
 ```
 
+Exemple simple : 
+
+```php
+// 1. Initialisation
+$qb = (new QueryBuilder())->select('*')->from('mc_cms_page');
+
+// 2. Filtrage via DateTool
+$date = DateTool::toSql('19/02/2026');
+$qb->where('date_register LIKE :d', ['d' => "%$date%"]);
+
+// 3. Pagination & Fetch
+$meta = (new PaginationTool(10, 1))->paginate($qb);
+$data = Layer::getInstance()->fetchAll($qb->getSql(), $qb->getParams());
+```
+
 ## Structure des métadonnées retournées
 La méthode paginate() retourne un tableau associatif indispensable pour construire votre interface (UI) :
 
