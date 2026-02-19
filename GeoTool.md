@@ -126,6 +126,19 @@ WHERE lat BETWEEN 50.338243 AND 50.697957
   AND lon BETWEEN 4.954812 AND 5.519188
 ```
 
+### Exemple de structure SQL recommandée
+
+```sql
+CREATE TABLE `mc_stores` (
+  `id_store` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `lat` DOUBLE NOT NULL,
+  `lon` DOUBLE NOT NULL,
+  PRIMARY KEY (`id_store`),
+  INDEX `idx_coords` (`lat`, `lon`)
+) ENGINE=InnoDB;
+```
+
 ### Pourquoi c'est performant ?
 Indexation : Si tes colonnes lat et lon sont indexées, MySQL trouve les lignes en une fraction de seconde car il s'agit d'une simple comparaison numérique.
 
