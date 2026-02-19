@@ -30,6 +30,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [DateIntervalTool](DateIntervalTool) – Factory et convertisseur ISO 8601 pour la gestion sécurisée des durées.
 * [TimerTool](TimerTool) – Profiler de performance (Temps & Mémoire) avec accès global Multiton et alertes de lenteur.
 * [PaginationTool](PaginationTool) : Découpage des résultats SQL et métadonnées de navigation.
+* [GeoTool](GeoTool) : Outils de géolocalisation et calculs de distance (Bounding Box & Haversine).Indispensable pour les fonctionnalités de Store Locator et recherches de proximité.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de Sitemaps XML (Index, Pages et Images).
