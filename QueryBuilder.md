@@ -237,3 +237,54 @@ try {
 }
 ```
 
+D. Cas Typique : Insertion avec liaison immédiate (Relations)
+Ce scénario remplace l'ancienne méthode qui consistait à utiliser des variables MySQL (SET @id = LAST_INSERT_ID()). Désormais, PHP récupère l'ID généré en temps réel pour l'injecter dans la requête suivante. C'est plus propre, plus rapide, et beaucoup plus facile à déboguer.
+
+```php
+use Magepattern\Component\Database\QueryBuilder;
+use Magepattern\Component\Database\Layer;
+use Magepattern\Component\Debug\Logger;
+
+// Paramètres reçus : $params['id_lang'], $params['name_tag'], $params['id_news']
+
+$layer = Layer::getInstance();
+if (!$layer->beginTransaction()) return false;
+
+try {
+    // 1. Insertion du nouveau Tag (QueryBuilder)
+    $qbTag = (new QueryBuilder())->insert('mc_news_tag', [
+        'id_lang'  => $params['id_lang'],
+        'name_tag' => $params['name_tag']
+    ]);
+    
+    if (!$layer->insert($qbTag->getSql(), $qbTag->getParams())) {
+        throw new \Exception("Erreur lors de la création du tag.");
+    }
+
+    // 2. Récupération immédiate de l'ID généré (Remplace SET @tag_id = LAST_INSERT_ID())
+    $newTagId = $layer->lastInsertId();
+
+    // 3. Création de la relation (QueryBuilder)
+    // On utilise l'ID de la news (reçu) et le nouvel ID du tag (généré)
+    $qbRel = (new QueryBuilder())->insert('mc_news_tag_rel', [
+        'id_news' => $params['id_news'], 
+        'id_tag'  => $newTagId
+    ]);
+
+    if (!$layer->insert($qbRel->getSql(), $qbRel->getParams())) {
+        throw new \Exception("Erreur lors de la liaison du tag à la news.");
+    }
+
+    // 4. Validation finale
+    $layer->commit();
+    return true;
+
+} catch (\Exception $e) {
+    // 5. Annulation propre
+    $layer->rollBack();
+    Logger::getInstance()->log("Transaction annulée : " . $e->getMessage(), 'database', 'error');
+    return false;
+}
+```
+
+
