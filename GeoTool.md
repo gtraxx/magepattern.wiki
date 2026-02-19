@@ -92,6 +92,45 @@ Lorsque tu traites tes résultats (Étape 4 de l'exemple), voici l'objet JSON id
 ]
 ```
 
+Exemple : Requête SQL générée
+Pour une recherche autour de Huy (50.51, 5.23) avec un rayon de 20 km, voici comment le code PHP se traduit en SQL.
+Le Code PHP (QueryBuilder)
+```php
+$box = GeoTool::getBoxLimits(50.5181, 5.2370, 20);
+
+$qb = (new QueryBuilder())
+    ->select(['id_store', 'name', 'lat', 'lon'])
+    ->from('mc_stores')
+    ->where('lat BETWEEN :minLat AND :maxLat', [
+        'minLat' => $box['minLat'], 
+        'maxLat' => $box['maxLat']
+    ])
+    ->where('lon BETWEEN :minLon AND :maxLon', [
+        'minLon' => $box['minLon'], 
+        'maxLon' => $box['maxLon']
+    ]);
+
+// Pour le Wiki, on peut afficher le SQL généré :
+echo $qb->getSql();
+```
+
+La Requête SQL générée (Vue par la base de données)
+Le QueryBuilder va produire une requête standardisée qui utilise les index de colonnes de manière optimale :
+
+```sql
+SELECT id_store, name, lat, lon 
+FROM mc_stores 
+WHERE lat BETWEEN 50.338243 AND 50.697957 
+  AND lon BETWEEN 4.954812 AND 5.519188
+```
+
+### Pourquoi c'est performant ?
+Indexation : Si tes colonnes lat et lon sont indexées, MySQL trouve les lignes en une fraction de seconde car il s'agit d'une simple comparaison numérique.
+
+Protection : Bien que l'exemple affiche les valeurs en dur pour la clarté, le Layer envoie ces valeurs via des "prepared statements" (:minLat, etc.), protégeant ainsi contre toute injection SQL.
+
+Légèreté : On ne demande pas à MySQL de calculer des racines carrées ou des sinus. On lui demande juste de vérifier si un nombre est compris entre deux autres.
+
 3. Référence des méthodes
 getBoxLimits(float $lat, float $lon, float $radius)
 Retourne un tableau contenant les coordonnées minLat, maxLat, minLon, maxLon.
