@@ -129,134 +129,111 @@ if (Layer::getInstance()->delete($query, $params)) {
 }
 ```
 
-3. Exécuter une Transaction (Multi-requêtes)
-Les transactions permettent d'exécuter plusieurs requêtes à la suite en garantissant que soit tout s'enregistre, soit rien ne s'enregistre. C'est indispensable lors de la création d'éléments liés (ex: créer un produit, récupérer son nouvel ID, puis créer ses contenus par langue).
+3. Les Transactions (Garantir l'intégrité)
+Les transactions sont indispensables dès que vous devez exécuter plusieurs requêtes liées. Elles garantissent le principe du "Tout ou rien" : si une seule étape échoue, la base de données revient à son état initial.
 
-Dans ce cas, on utilise le bloc try...catch couplé aux méthodes beginTransaction(), commit() et rollBack() du Layer. Le QueryBuilder est appelé à chaque étape pour préparer les données.
+A. Cas Classique : Création de données liées (Parent/Enfant)
+C'est le scénario le plus courant : insérer un produit, récupérer son ID, puis insérer ses déclinaisons ou contenus.
 
 ```php
-use Magepattern\Component\Database\QueryBuilder;
-use Magepattern\Component\Database\Layer;
-use Magepattern\Component\Debug\Logger;
-
 $layer = Layer::getInstance();
-
-// 1. Démarrage de la transaction
-if (!$layer->beginTransaction()) {
-    echo "Impossible de démarrer la transaction.";
-    return false;
-}
+if (!$layer->beginTransaction()) return false;
 
 try {
-    // ÉTAPE A : Création du produit (Table parent)
-    $paramsProduit = [
-        'reference_p' => 'MAGE-001',
-        'price_p'     => 19.99
-    ];
+    // 1. Insertion du Parent
+    $qb = (new QueryBuilder())->insert('mc_product', ['ref' => 'ABC']);
+    if (!$layer->insert($qb->getSql(), $qb->getParams())) throw new \Exception("Parent error");
 
-    $qbProduit = (new QueryBuilder())->insert('mc_catalog_product', $paramsProduit);
-    $query = $qbProduit->getSql();
-    $params = $qbProduit->getParams();
+    $parentId = $layer->lastInsertId(); // Récupération de l'ID généré
 
-    // On vérifie le retour du Layer. Si c'est false, on déclenche manuellement une erreur.
-    if (!$layer->insert($query, $params)) {
-        throw new \Exception("Échec lors de la création du produit parent.");
-    }
+    // 2. Insertion de l'Enfant utilisant l'ID du parent
+    $qbDesc = (new QueryBuilder())->insert('mc_product_lang', [
+        'id_product' => $parentId,
+        'name'       => 'Mon Produit'
+    ]);
+    if (!$layer->insert($qbDesc->getSql(), $qbDesc->getParams())) throw new \Exception("Child error");
 
-    // Récupération du nouvel ID généré par la base de données
-    $nouveauProduitId = $layer->lastInsertId();
-
-    // ÉTAPE B : Création du contenu lié (Table enfant)
-    $paramsContenu = [
-        'id_product' => $nouveauProduitId, // On utilise l'ID tout juste généré
-        'id_lang'    => 1,
-        'name_p'     => 'T-shirt Magepattern'
-    ];
-
-    $qbContenu = (new QueryBuilder())->insert('mc_catalog_product_content', $paramsContenu);
-    $queryContenu = $qbContenu->getSql();
-    $paramsContenuExec = $qbContenu->getParams();
-
-    if (!$layer->insert($queryContenu, $paramsContenuExec)) {
-        throw new \Exception("Échec lors de la création du contenu du produit.");
-    }
-
-    // 2. Validation finale : Tout s'est bien passé
-    $layer->commit();
-    echo "Produit complet créé avec succès !";
-
+    $layer->commit(); // Tout est OK
 } catch (\Exception $e) {
-    // 3. Annulation : En cas d'erreur à n'importe quelle étape, on efface tout
-    $layer->rollBack();
-    
-    // Le Logger centralise l'erreur (si le Layer ne l'a pas déjà fait)
-    Logger::getInstance()->log("Transaction annulée : " . $e->getMessage(), 'database', 'error');
-    
-    echo "Une erreur est survenue, aucune donnée n'a été insérée.";
+    $layer->rollBack(); // On annule tout
+    Logger::getInstance()->log($e->getMessage(), 'db');
 }
 ```
 
-4. Exécuter une Transaction Complexe (Hybride)
-Il arrive que l'on doive exécuter des transactions très spécifiques (ex: création de tables temporaires, requêtes imbriquées). Dans ce cas, on utilise le Layer pour exécuter les requêtes SQL brutes de structure, et le QueryBuilder pour générer les requêtes de données dynamiques.
-
-Exemple : Génération d'une table temporaire de pages aléatoires
+B. Cas Complexe : Traitement Hybride (Tables Temporaires)
+Ce scénario montre comment mélanger du SQL brut (pour la structure système) et le QueryBuilder (pour les données dynamiques). Utile pour les calculs lourds ou les tris aléatoires.
 
 ```php
-use Magepattern\Component\Database\QueryBuilder;
-use Magepattern\Component\Database\Layer;
-use Magepattern\Component\Debug\Logger;
-
 $layer = Layer::getInstance();
-$params = ['iso' => 'fr', 'ids' => [14, 25, 33]];
-
-// 1. Démarrage
-if (!$layer->beginTransaction()) {
-    return false; 
-}
+if (!$layer->beginTransaction()) return false;
 
 try {
-    // 2. Requêtes de structure : Exécution directe en SQL brut
-    if ($layer->exec('CREATE TEMPORARY TABLE page_map (row_id int not NULL primary key, random_id int not null)') === false) throw new \Exception('TMP map failed');
-    if ($layer->exec('CREATE TEMPORARY TABLE random_ids (rand_id int auto_increment not NULL primary key, gen_id int not null)') === false) throw new \Exception('TMP ids failed');
-    if ($layer->exec('SET @id = 0') === false) throw new \Exception('SET failed');
+    // 1. Structure : SQL Brut (Exec)
+    if ($layer->exec('CREATE TEMPORARY TABLE page_map (...)') === false) throw new \Exception('TMP table failed');
+    if ($layer->exec('SET @id = 0') === false) throw new \Exception('Variable failed');
 
-    // 3. Requête dynamique : INSERT ... SELECT
-    $qbSelect = (new QueryBuilder())
+    // 2. Données Dynamiques : QueryBuilder + SQL Brut
+    $qb = (new QueryBuilder())
         ->select(['@id := @id + 1', 'p.id_pages'])
         ->from('mc_cms_page', 'p')
-        ->join('mc_cms_page_content', 'pc', 'p.id_pages = pc.id_pages')
-        ->where('pc.published_pages = 1');
+        ->where('p.active = 1');
 
-    // On concatène l'instruction INSERT avec le SELECT du QueryBuilder
-    $queryInsertSelect = 'INSERT INTO page_map ' . $qbSelect->getSql();
-    if (!$layer->insert($queryInsertSelect, $qbSelect->getParams())) {
-        throw new \Exception('Insert Select failed');
-    }
+    $query = 'INSERT INTO page_map ' . $qb->getSql();
+    if (!$layer->insert($query, $qb->getParams())) throw new \Exception('Insert map failed');
 
-    // 4. Insertion multiple sécurisée
-    $placeholders = implode(',', array_fill(0, count($params['ids']), '(?)'));
-    $queryInsertIds = "INSERT INTO random_ids (gen_id) VALUES " . $placeholders;
-    
-    if (!$layer->insert($queryInsertIds, $params['ids'])) {
-        throw new \Exception('Insert Ids failed');
-    }
+    // 3. Récupération des résultats
+    $results = $layer->fetchAll("SELECT * FROM page_map JOIN ...");
+    if ($results === false) throw new \Exception('Fetch failed');
 
-    // 5. Récupération finale
-    $queryFinal = "SELECT rows.random_id FROM page_map as rows JOIN random_ids as ids ON(rows.row_id = ids.gen_id)";
-    $results = $layer->fetchAll($queryFinal);
-
-    if ($results === false) {
-        throw new \Exception('Fetch failed');
-    }
-
-    // 6. Validation
     $layer->commit();
     return $results;
-
 } catch (\Exception $e) {
-    // 7. Annulation globale en cas de moindre échec
     $layer->rollBack();
-    Logger::getInstance()->log("Transaction annulée : " . $e->getMessage(), "database", "error");
     return [];
 }
 ```
+
+C. Cas Hybride : Insertion par SELECT et liaison d'ID
+Ce scénario est utile lorsque la première insertion ne provient pas d'un formulaire (tableau de données), mais d'une autre table, tout en ayant besoin de l'ID généré pour une table tierce.
+
+
+```php
+$layer = Layer::getInstance();
+if (!$layer->beginTransaction()) return false;
+
+try {
+    // 1. Première insertion en SQL Brut (Logique spécifique d'archivage ou de copie)
+    // On copie un produit d'une table "archive" vers "mc_product"
+    $queryCopy = "INSERT INTO mc_catalog_product (reference_p, price_p, date_register) 
+                  SELECT reference_p, price_p, NOW() 
+                  FROM mc_archive_products WHERE id_archive = :id";
+    
+    if (!$layer->insert($queryCopy, ['id' => $params['id_archive']])) {
+        throw new \Exception("Erreur lors de la copie de l'archive.");
+    }
+
+    // 2. Récupération de l'ID créé par la requête brute
+    $newId = $layer->lastInsertId();
+
+    // 3. Seconde insertion avec QueryBuilder (Données provenant du script)
+    // On lie ce nouveau produit à une catégorie spécifique reçue en paramètre
+    $qbLink = (new QueryBuilder())->insert('mc_catalog', [
+        'id_product' => $newId,
+        'id_cat'     => $params['id_cat'],
+        'default_c'  => 1
+    ]);
+
+    if (!$layer->insert($qbLink->getSql(), $qbLink->getParams())) {
+        throw new \Exception("Erreur lors de la liaison à la catégorie.");
+    }
+
+    $layer->commit();
+    return $newId;
+
+} catch (\Exception $e) {
+    $layer->rollBack();
+    Logger::getInstance()->log($e->getMessage(), 'db');
+    return false;
+}
+```
+
