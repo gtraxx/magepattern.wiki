@@ -94,7 +94,9 @@ Lorsque tu traites tes résultats (Étape 4 de l'exemple), voici l'objet JSON id
 
 Exemple : Requête SQL générée
 Pour une recherche autour de Huy (50.51, 5.23) avec un rayon de 20 km, voici comment le code PHP se traduit en SQL.
-Le Code PHP (QueryBuilder)
+
+### Le Code PHP (QueryBuilder)
+
 ```php
 $box = GeoTool::getBoxLimits(50.5181, 5.2370, 20);
 
