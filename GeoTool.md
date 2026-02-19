@@ -55,6 +55,43 @@ if ($results) {
 }
 ```
 
+## Retour de getBoxLimits()
+Cette méthode retourne les coordonnées nécessaires pour construire le carré de recherche SQL.
+
+```php
+[
+    'lat_rad' => 0.8817,   // Latitude en radians (utilisé en interne)
+    'lon_rad' => 0.0914,   // Longitude en radians (utilisé en interne)
+    'minLat'  => 50.3382,  // Latitude minimale (Sud)
+    'minLon'  => 4.9548,   // Longitude minimale (Ouest)
+    'maxLat'  => 50.6980,  // Latitude maximale (Nord)
+    'maxLon'  => 5.5192,   // Longitude maximale (Est)
+    'radius'  => 20        // Le rayon utilisé pour le calcul
+]
+```
+
+## Structure recommandée pour MagixMaps
+Lorsque tu traites tes résultats (Étape 4 de l'exemple), voici l'objet JSON idéal à envoyer à ton script de carte. En incluant la distance, MagixMaps peut afficher des étiquettes du type "À 1.2 km de vous".
+
+```json
+[
+  {
+    "id_store": 42,
+    "name": "Boutique Huy Centre",
+    "lat": 50.5181,
+    "lon": 5.2370,
+    "distance": 0.85
+  },
+  {
+    "id_store": 12,
+    "name": "Point de vente Liège",
+    "lat": 50.6326,
+    "lon": 5.5797,
+    "distance": 24.12
+  }
+]
+```
+
 3. Référence des méthodes
 getBoxLimits(float $lat, float $lon, float $radius)
 Retourne un tableau contenant les coordonnées minLat, maxLat, minLon, maxLon.
