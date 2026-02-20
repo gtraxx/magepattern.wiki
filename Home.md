@@ -43,6 +43,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 L'interface de gestion des données multi-pilotes.
 * [Layer](Layer) : Façade PDO avec transactions, typage automatique et support MySQL/SQLite/PostgreSQL.
 * [QueryBuilder](QueryBuilder) : Construction fluide et sécurisée des requêtes SQL (SELECT, INSERT, UPDATE, DELETE).
+* [QueryHelper](QueryHelper) : Adaptateur d'architecture. Permet d'injecter dynamiquement des configurations (tableaux) dans un QueryBuilder. Indispensable pour l'extensibilité et les systèmes de plugins.
 
 Points clés : Clause IN automatique, orderByField, sécurisation des paramètres.
 
