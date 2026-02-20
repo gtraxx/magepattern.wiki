@@ -47,8 +47,10 @@ Le Helper est flexible et accepte plusieurs formats pour chaque clause :
 Clause | Formats acceptés
 -- | --
 SELECT | string ("p.id") ou array (['id', 'name']).
-JOIN | Tableaux associatifs avec table, as, condition (ou format on imbriqué).
+JOIN | Tableaux avec table, as, condition (ou on). Supporte le type (LEFT, RIGHT).
 WHERE | Chaîne brute ("active=1") ou tableau de conditions. Gère aussi la clé filter.
+GROUP | string ("p.id_cat") ou array (['p.id_cat', 'p.brand']).
+HAVING | string ("total > 5") ou tableau de conditions complexes.
 ORDER | Chaîne simple ("price DESC") ou tableau de tris.
 LIMIT | Entier simple (20) ou chaîne avec offset ("0, 20").
 
@@ -100,6 +102,25 @@ $params = [
 ];
 
 $products = $model->getProducts($params);
+```
+### Utilisation de GROUP BY & HAVING
+L'ajout de ces clauses permet de traiter des données agrégées directement via le Helper. C'est particulièrement utile pour les rapports ou les compteurs de produits par catégorie.
+
+```php
+$params = [
+    'extendQueryParams' => [
+        'select' => 'COUNT(p.id_product) as total_products, cat.name_cat',
+        'join'   => [[
+            'table' => 'mc_catalog_cat', 
+            'as' => 'cat', 
+            'on' => ['table' => 'p', 'key' => 'id_cat']
+        ]],
+        'group'  => 'cat.id_cat',
+        'having' => 'total_products > 0'
+    ]
+];
+
+QueryHelper::applyExtendParams($qb, $params['extendQueryParams']);
 ```
 
 Cas d'usage avancé : L'empilement multiple (Multi-stacking)
