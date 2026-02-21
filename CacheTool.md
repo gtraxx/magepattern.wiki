@@ -19,6 +19,24 @@ $cache = new CacheTool($path, 3600);
 ## Utilisation avec le QueryBuilder
 C'est le cas d'usage le plus fréquent pour soulager la base de données.
 
+```php
+$qb = (new QueryBuilder())->select('*')->from('mc_cms_page')->where('published = 1');
+
+// 1. Génération de la clé unique
+$key = $cache->generateKey($qb->getSql(), $qb->getParams());
+
+// 2. Tentative de récupération
+$data = $cache->get($key);
+
+if ($data === null) {
+    // 3. Si vide, on récupère en BDD
+    $data = Layer::getInstance()->fetchAll($qb->getSql(), $qb->getParams());
+    
+    // 4. On enregistre en cache
+    $cache->set($key, $data);
+}
+```
+
 Sécurité & Performance
 SHA-256 : Empreinte de clé ultra-robuste évitant toute collision.
 
