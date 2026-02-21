@@ -31,7 +31,7 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [PaginationTool](PaginationTool) : Découpage des résultats SQL et métadonnées de navigation.
 * [GeoTool](GeoTool) : Outils de géolocalisation et calculs de distance (Bounding Box & Haversine).Indispensable pour les fonctionnalités de Store Locator et recherches de proximité.
 
-Security
+### Security
 Gestion de la protection des données et de l'authentification.
 
 * [PasswordTool](PasswordTool) : Hachage (BCrypt/Argon2), vérification de robustesse, génération de mots de passe aléatoires et tokens de réinitialisation.
