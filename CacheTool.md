@@ -1,19 +1,47 @@
-Le CacheTool permet de stocker des résultats de requêtes (ou tout autre jeu de données) sur le disque afin de réduire la charge serveur. Il utilise le hachage SHA-256 pour l'unicité et assure une sécurité stricte via FileTool.
+Le CacheTool est un composant de gestion de cache persistant sur disque. Il permet d'optimiser les performances d'une application en stockant des données coûteuses (résultats de requêtes SQL, calculs complexes, appels API) afin d'éviter des traitements redondants.
 
 **Namespace** : `Magepattern\Component\File\CacheTool`
 
 ## Initialisation sécurisée
-Pour fonctionner, le CacheTool nécessite un dossier préparé par le FileTool. Cela garantit que le dossier existe et qu'il est protégé par un .htaccess (accès HTTP interdit).
+Le CacheTool nécessite un chemin absolu vers un dossier sécurisé, idéalement préparé par le FileTool pour garantir la présence d'une protection .htaccess.
 
 ```php
 use Magepattern\Component\File\FileTool;
 use Magepattern\Component\File\CacheTool;
 
-// Préparation du dossier via FileTool
-$path = FileTool::createSecureCacheDir('/chemin/vers/cache/sql');
+// Préparation et sécurisation du répertoire
+$path = FileTool::createSecureCacheDir('/var/www/project/cache/data');
 
-// Instanciation du Cache (TTL par défaut : 1 heure)
+// Instanciation (TTL par défaut : 1 heure)
 $cache = new CacheTool($path, 3600);
+```
+Invalidation ciblée (Système de Tags)
+Plutôt que de vider l'intégralité du cache, Magepattern propose un système d'invalidation par Tags. Cela permet une suppression "chirurgicale" des entrées liées à un contexte précis sans affecter le reste de l'application.
+
+1. Création avec Tag
+Lors de la génération de la clé, l'ajout d'un tag permet de grouper les fichiers de cache.
+
+```php
+// Exemple : Mise en cache d'une liste d'utilisateurs
+$sql = "SELECT * FROM users WHERE active = 1";
+$params = [];
+
+// On génère la clé avec le tag 'users'
+$key = $cache->generateKey($sql, $params, 'users');
+
+$data = $cache->get($key);
+if ($data === null) {
+    // Récupération des données source...
+    $cache->set($key, $data);
+}
+```
+
+2. Invalidation du Tag
+Dès qu'une modification survient dans le périmètre du tag (ex: ajout d'un utilisateur), on vide uniquement ce groupe.
+
+```php
+// Supprime tous les fichiers commençant par "users_"
+$cache->clearByTag('users');
 ```
 
 ## Utilisation avec le QueryBuilder
@@ -37,9 +65,8 @@ if ($data === null) {
 }
 ```
 
-Sécurité & Performance
-SHA-256 : Empreinte de clé ultra-robuste évitant toute collision.
-
-Sérialisation Sécurisée : L'option allowed_classes => false empêche l'exécution de code malveillant via l'injection d'objets PHP.
-
-Concurrency (LOCK_EX) : Utilise le verrouillage de fichier pour éviter les corruptions lors d'écritures simultanées (Race Conditions).
+## Spécifications techniques & Sécurité
+* Algorithme SHA-256 : Les clés de cache utilisent une empreinte SHA-256 pour garantir l'unicité et éviter les collisions, même sur des requêtes SQL massives.
+* Sérialisation Sécurisée : L'utilisation de unserialize avec l'option allowed_classes => false protège l'application contre les attaques par injection d'objets PHP.
+* Intégrité des données : Le verrouillage de fichier (LOCK_EX) prévient la corruption des données lors d'écritures concurrentes.
+* Isolation : Le nettoyage des clés par expressions régulières (preg_replace) interdit toute tentative de Path Traversal.
