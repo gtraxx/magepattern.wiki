@@ -15,7 +15,6 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 ### Tool Component
 * [StringTool](StringTool) - Manipulation de chaînes, validation UTF-8 et slugs SEO.
 * [HTMLTool](HTMLTool) - Protection XSS, échappement JS et gestion des entités HTML.
-* [RSATool](RSATool) - Génération de tokens, UUIDs et identifiants uniques sécurisés.
 * [ArrayTool](ArrayTool) – Gestion avancée des itérateurs, tri de collections et conversion récursive de données.
 * [FileTool](FileTool) – Gestion complète du système de fichiers : CRUD, récursivité, droits, cache et compression.
 * [FormTool](FormTool) – Interface unifiée de nettoyage, filtrage et sanitization des données de formulaires.
@@ -31,6 +30,12 @@ Magepattern est un framework modulaire conçu pour la performance, la sécurité
 * [TimerTool](TimerTool) – Profiler de performance (Temps & Mémoire) avec accès global Multiton et alertes de lenteur.
 * [PaginationTool](PaginationTool) : Découpage des résultats SQL et métadonnées de navigation.
 * [GeoTool](GeoTool) : Outils de géolocalisation et calculs de distance (Bounding Box & Haversine).Indispensable pour les fonctionnalités de Store Locator et recherches de proximité.
+
+Security
+Gestion de la protection des données et de l'authentification.
+
+* [PasswordTool](PasswordTool) : Hachage (BCrypt/Argon2), vérification de robustesse, génération de mots de passe aléatoires et tokens de réinitialisation.
+* [RSATool](RSATool) : Chiffrement asymétrique pour l'échange de données sensibles.Security Gestion de la protection des données et de l'authentification.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de Sitemaps XML (Index, Pages et Images).
