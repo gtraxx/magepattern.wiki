@@ -70,3 +70,7 @@ if ($data === null) {
 * Sérialisation Sécurisée : L'utilisation de unserialize avec l'option allowed_classes => false protège l'application contre les attaques par injection d'objets PHP.
 * Intégrité des données : Le verrouillage de fichier (LOCK_EX) prévient la corruption des données lors d'écritures concurrentes.
 * Isolation : Le nettoyage des clés par expressions régulières (preg_replace) interdit toute tentative de Path Traversal.
+
+### CONSEIL DE SÉCURITÉ :
+Bien que le FileTool génère une protection par .htaccess, il est fortement recommandé de définir un répertoire de cache situé en dehors du répertoire public (webroot) de votre hébergement.
+Exemple : Si votre site est dans /httpdocs/, placez votre cache dans /cache_private/. PHP pourra y accéder via un chemin absolu, mais aucune requête HTTP ne pourra l'atteindre.
