@@ -36,6 +36,7 @@ Gestion de la protection des données et de l'authentification.
 
 * [PasswordTool](PasswordTool) : Hachage (BCrypt/Argon2), vérification de robustesse, génération de mots de passe aléatoires et tokens de réinitialisation.
 * [RSATool](RSATool) : Chiffrement asymétrique pour l'échange de données sensibles.Security Gestion de la protection des données et de l'authentification.
+* [CryptTool](CryptTool) : Le CryptTool est un composant de chiffrement symétrique réversible.
 
 ### Flux & XML
 * [Sitemap](Sitemap) - Génération de Sitemaps XML (Index, Pages et Images).
